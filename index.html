@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三天重訓日誌</title>
+<meta name="theme-color" content="#d42f2b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#15171a,#eef0f3);--mut:light-dark(#5b616a,#9ea5af);--line:light-dark(#e2e4e8,#2b2f36);--card:light-dark(#f4f5f7,#1b1e24);--red:light-dark(#d42f2b,#b7261f);--blue:light-dark(#1c4fd8,#7a9cff);--yel:#f5c518;--ok:light-dark(#1d7a3c,#5fd08a);--okbg:light-dark(#e4f4ea,#173123)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+.n{font-family:"Barlow Condensed","PingFang TC",system-ui,sans-serif;font-weight:800;letter-spacing:.01em}
+header{background:var(--red);color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) max(4vw,16px) 0}
+.hw{max-width:760px;margin:0 auto}
+h1{font-size:clamp(32px,7vw,46px);line-height:1.05;margin:0 0 12px;font-weight:800}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-bottom:10px}
+.meta b{font-size:30px;line-height:1}
+.meta span{opacity:.88}
+.dots{display:flex;gap:6px;align-items:center}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid #fff;display:block}
+.dots i.on{background:var(--yel);border-color:var(--yel)}
+#hSync{display:block;font-size:13px;opacity:.9;margin-bottom:8px}
+nav{display:flex;gap:4px}
+nav button{flex:1;background:none;border:0;color:#fff;font:inherit;font-weight:700;padding:12px 6px;min-height:48px;border-bottom:4px solid transparent;opacity:.78;cursor:pointer}
+nav button[aria-current=true]{opacity:1;border-bottom-color:#fff}
+main{max-width:760px;margin:0 auto;padding:18px max(4vw,16px)}
+h2{font-size:26px;line-height:1.1;margin:26px 0 10px}
+h3{margin:0;font-size:19px;line-height:1.25}
+p{margin:6px 0}
+.mut{color:var(--mut)}
+.sm{font-size:14px}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.chip{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:10px;min-height:64px;text-align:left}
+.chip b{display:block;font-size:22px;line-height:1}
+.chip small{color:var(--mut);font-size:13px}
+.chip[aria-pressed=true]{border-color:var(--red);background:var(--card)}
+.chip:disabled{opacity:.45;cursor:default}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:14px 0}
+.bar label{display:flex;gap:8px;align-items:center}
+input[type=date],input[type=text],input[type=password],select{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-height:44px}
+.datec .dr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.datec input{background:var(--bg)}
+.btn.q{padding:8px 16px;min-height:44px}
+.btn.q[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{background:var(--card);border-radius:16px;padding:16px;margin:12px 0}
+.ex.alldone{outline:2px solid var(--ok)}
+.tgt{display:flex;flex-wrap:wrap;gap:4px 14px;margin:4px 0 6px;color:var(--mut);font-size:14px;align-items:center}
+.rs{margin-left:auto;border:2px solid var(--blue);color:var(--blue);background:none;border-radius:10px;padding:6px 12px;min-height:40px;font-weight:700;font-size:14px}
+.sug{font-size:15px;margin:6px 0 10px;padding:8px 10px;border-radius:10px;background:var(--bg)}
+.sug b{color:var(--red)}
+.sug.up b{color:var(--ok)}
+.tip{font-size:14px;color:var(--mut);margin:0 0 8px}
+.row{display:grid;grid-template-columns:3.2em minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr) 52px;gap:8px;align-items:center;margin-top:8px}
+.row .k{color:var(--mut);font-size:14px}
+.f{position:relative}
+.f input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 28px 8px 8px;text-align:right;font-family:"Barlow Condensed",system-ui,sans-serif;font-size:21px;font-weight:600}
+.f em{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;color:var(--mut);pointer-events:none}
+.ck{width:52px;height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-size:22px;font-weight:800;color:var(--mut)}
+.row.dn .ck{background:var(--ok);border-color:var(--ok);color:#fff}
+.row.dn input{background:var(--okbg);border-color:transparent}
+.btn{border:0;border-radius:12px;padding:12px 18px;min-height:48px;font-weight:700;background:var(--red);color:#fff}
+.btn.g{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.w{width:100%;font-size:18px}
+.lnk{background:none;border:0;color:var(--blue);padding:10px 4px;min-height:44px;font-weight:600}
+.warm{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.warm label{display:flex;gap:10px;align-items:center;min-height:40px}
+.warm input{width:22px;height:22px;accent-color:var(--red)}
+details.card summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+details.card summary::-webkit-details-marker{display:none}
+.lines{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:4px}
+.lines li{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px;font-size:15px}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.big div{background:var(--card);border-radius:14px;padding:12px}
+.big b{display:block;font-size:34px;line-height:1.05}
+.big span{color:var(--mut);font-size:14px}
+.prog{display:grid;gap:6px;margin-top:10px}
+.pr{display:grid;grid-template-columns:4.2em minmax(0,1fr) 6.5em;gap:8px;align-items:center;font-size:14px}
+.pr .t{height:22px;background:var(--bg);border-radius:6px;overflow:hidden}
+.pr .t i{display:block;height:100%;background:var(--blue);border-radius:6px}
+.pr .t i.best{background:var(--red)}
+.pr .v{text-align:right;font-family:"Barlow Condensed",system-ui,sans-serif;font-size:18px;font-weight:600}
+.weeks{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:3px;margin:12px 0 6px}
+.weeks div{height:34px;border-radius:5px;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff}
+.weeks .a{background:var(--yel);color:#15171a}.weeks .m{background:var(--red)}.weeks .d{background:var(--blue)}
+.weeks .cur{outline:3px solid var(--ink);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+.tbl th{color:var(--mut);font-weight:600;font-size:13px}
+.steps{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.steps li{background:var(--card);border-radius:12px;padding:12px 14px}
+.steps b{display:block}
+.note{font-size:14px;color:var(--mut);padding:10px 12px;border:1px dashed var(--line);border-radius:10px;margin:12px 0}
+.done{background:var(--okbg);border-radius:16px;padding:18px;margin:12px 0}
+.done h3{color:var(--ok);font-size:24px}
+.gh label{display:grid;gap:4px;margin:10px 0}
+.gh input{width:100%;background:var(--bg)}
+.gh .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.gh ol{padding-left:1.3em;margin:8px 0}
+#rest{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--bg);padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom,0px));display:none;z-index:9}
+#rest.on{display:block}
+#rest.end{background:var(--yel);color:#15171a}
+#rest .in{max-width:760px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#rest .tm{font-size:44px;line-height:1;min-width:3.2em}
+#rest .lb{flex:1;font-size:15px}
+#rest button{border:2px solid currentColor;background:none;color:inherit;border-radius:10px;min-height:44px;padding:6px 12px;font-weight:700}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;display:none;gap:12px;align-items:center;z-index:10;max-width:calc(100% - 32px)}
+#toast.on{display:flex}
+#toast button{background:none;border:0;color:var(--yel);font-weight:800;min-height:40px}
+.empty{text-align:center;padding:30px 16px}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr) 48px;gap:6px;margin-top:6px}.row .k{grid-column:1/-1;margin-bottom:-4px}}
+@media(max-width:480px){.lines li{grid-template-columns:1fr}.pr{grid-template-columns:3.6em minmax(0,1fr) 5.6em}.weeks div{font-size:11px;height:28px}}
+@media(prefers-reduced-motion:no-preference){.ck,.chip{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<header><div class="hw">
+<h1>三天重訓日誌</h1>
+<div class="meta">
+<div><b class="n" id="hWeek">—</b> <span id="hPhase"></span></div>
+<div class="dots" id="hDots" aria-label="本週完成次數"></div>
+<span id="hCount" class="sm"></span>
+</div>
+<span id="hSync" role="status"></span>
+<nav>
+<button id="tab-today" data-v="today" aria-current="true">今天訓練</button>
+<button id="tab-plan" data-v="plan" aria-current="false">課表</button>
+<button id="tab-log" data-v="log" aria-current="false">紀錄</button>
+</nav>
+</div></header>
+<main id="app"></main>
+<div id="rest" role="status" aria-live="polite"><div class="in">
+<span class="tm n" id="restT">0:00</span>
+<span class="lb" id="restL">休息中</span>
+<button id="restAdd">+15 秒</button>
+<button id="restSkip">略過</button>
+</div></div>
+<div id="toast" role="status"><span id="toastT"></span><button id="toastU">復原</button></div>
+<script>
+{
+const EX={
+chest_press:{n:"機械胸推",min:8,max:12,inc:2.5,tip:"肩胛骨先往後收、貼住椅背再推，推到底不要聳肩。"},
+lat_pulldown:{n:"滑輪下拉",min:10,max:12,inc:2.5,tip:"先把肩胛往下壓，再用手肘往下夾向褲袋；手只是掛鉤。"},
+seated_row:{n:"坐姿划船",min:10,max:12,inc:2.5,tip:"手往前伸時讓肩胛滑開，拉回時先收肩胛，再把手肘帶向後口袋。"},
+db_shoulder_press:{n:"坐姿啞鈴肩推",min:8,max:12,inc:2,per:1,tip:"背貼靠墊，不要用腰往後仰借力。重量填單支啞鈴。"},
+lateral_raise:{n:"啞鈴側平舉",min:12,max:15,inc:1,per:1,tip:"抬到與肩同高就好，不聳肩、不甩。輕重量就夠。"},
+goblet_squat:{n:"高腳杯深蹲",min:10,max:10,inc:2,tip:"啞鈴抱在胸前，膝蓋跟腳尖同方向，蹲到大腿約與地面平行。"},
+one_arm_row:{n:"單手啞鈴划船",min:10,max:12,inc:2,uni:true,tip:"另一手可以摸背找感覺；手肘往後口袋帶。次數填單邊。"},
+incline_db_press:{n:"上斜啞鈴臥推",min:8,max:12,inc:2,per:1,tip:"板凳 30～45 度，下放到胸口兩側，手肘約 45 度不要完全張開。"},
+assisted_pullup:{n:"輔助引體向上",min:8,max:10,inc:-2.5,assist:true,tip:"重量填「輔助重量」，數字越小代表越強。沒有器材改做窄握滑輪下拉。"},
+face_pull:{n:"面拉",min:12,max:15,inc:2.5,tip:"繩索拉向眉心，手肘抬高往外打開，最後停 1 秒夾緊上背。"},
+rdl:{n:"羅馬尼亞硬舉",min:10,max:10,inc:2.5,tip:"膝蓋微彎固定，屁股往後推，背打直；大腿後側有拉緊感就回來。"},
+chest_supported_row:{n:"胸靠式划船",min:10,max:12,inc:2.5,tip:"胸口貼住墊子不離開，專心用肩胛和手肘把重量拉回來。"},
+triceps_pushdown:{n:"三頭滑輪下壓",min:12,max:12,inc:2.5,tip:"手肘夾在身體兩側不動，只動前臂。和彎舉輪流做。"},
+db_curl:{n:"啞鈴彎舉",min:12,max:12,inc:1,per:1,tip:"手肘固定在身側，不要晃身體甩上去。和三頭下壓輪流做。"},
+leg_press:{n:"腿推機",min:10,max:12,inc:5,tip:"下放到膝蓋約 90 度，腳跟踩穩，推起時膝蓋不要鎖死。"}
+};
+const DAYS={
+1:{f:"胸推＋下拉",ex:[["chest_press",3,120],["lat_pulldown",3,120],["seated_row",3,90],["db_shoulder_press",2,90],["lateral_raise",2,60],["goblet_squat",2,90]]},
+2:{f:"肩推＋划船",ex:[["db_shoulder_press",3,120],["one_arm_row",3,90],["incline_db_press",3,120],["assisted_pullup",3,120],["face_pull",2,60],["rdl",2,90]]},
+3:{f:"背＋手臂",ex:[["chest_supported_row",3,120],["chest_press",3,120],["lat_pulldown",3,90],["lateral_raise",3,60],["triceps_pushdown",3,60],["db_curl",3,60],["leg_press",2,90]]}
+};
+const WARM=["快走或騎腳踏車 5 分鐘","直臂滑輪下壓 2 × 12（輕重量，找背部發力）","彈力帶擴胸 1 × 15","第一個動作先做 1～2 組輕重量熱身組"];
+const PH={a:{n:"適應期",d:"每個動作只做 2 組，重量選到還剩 3～4 下的力氣，專心練動作。"},m:{n:"正式期",d:"照課表組數，重量選到還剩 1～2 下的力氣。"},d:{n:"減量週",d:"組數減半、重量不變，讓身體恢復。"}};
+
+const S={sessions:[],settings:null,view:"today",day:null,draft:null,date:null,histEx:"chest_press",del:null,just:null};
+const DK="gym3-data-v1",CK="gym3-github-v1",SP="data/settings.json";
+let saveT=null;
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today=()=>ymd(new Date());
+const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return ymd(d)};
+const workDate=()=>S.draft?.date||S.date||today();
+const pd=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const md=s=>{const d=pd(s);return (d.getMonth()+1)+"/"+d.getDate()};
+const wd=s=>"日一二三四五六"[pd(s).getDay()];
+const num=v=>v===""||v==null||isNaN(Number(v))?null:Number(v);
+const fmtW=w=>Number.isInteger(w)?String(w):String(Math.round(w*100)/100);
+const KG=2.20462;
+const toLb=kg=>Math.round(kg*KG*10)/10;
+const toKg=lb=>Math.round(lb/KG*100)/100;
+const lbInc=e=>({1:2.5,2:5,2.5:5,5:10})[Math.abs(e.inc)]*Math.sign(e.inc);
+const setTxt=x=>x.u==="lb"&&num(x.lb)!=null?fmtW(num(x.lb))+" lb×"+num(x.r):fmtW(num(x.w))+" kg×"+num(x.r);
+const readJ=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
+const writeJ=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+function weekNo(date){
+  const st=S.settings?.start||date;
+  return Math.max(1,Math.floor(Math.round((pd(date)-pd(st))/864e5)/7)+1);
+}
+const phaseOf=w=>w<=2?"a":(w%7===0?"d":"m");
+const setsFor=(b,p)=>p==="a"?2:p==="d"?Math.ceil(b/2):b;
+const doneSets=arr=>(arr||[]).filter(s=>s.done&&num(s.w)!=null&&num(s.r)!=null);
+const finished=()=>S.sessions.filter(s=>s.done).sort((a,b)=>a.date===b.date?String(a.savedAt).localeCompare(String(b.savedAt)):a.date.localeCompare(b.date));
+
+function nextDay(){
+  const f=finished();
+  return f.length?(f[f.length-1].day%3)+1:1;
+}
+function suggest(key,ph){
+  const e=EX[key];
+  const td=workDate();
+  const prev=finished().filter(s=>s!==S.draft&&s.date<=td&&doneSets(s.ex?.[key]).length).pop();
+  if(!prev)return null;
+  const ds=doneSets(prev.ex[key]);
+  const lb=ds.every(s=>s.u==="lb"&&num(s.lb)!=null);
+  const vals=ds.map(s=>lb?num(s.lb):num(s.w));
+  const w=e.assist?Math.min(...vals):Math.max(...vals);
+  const hit=ds.length>=2&&ds.every(s=>num(s.r)>=e.max);
+  const up=hit&&ph!=="d";
+  const step=lb?lbInc(e):e.inc;
+  const nw=up?Math.max(0,Math.round((w+step)*100)/100):w;
+  return {u:lb?"lb":"kg",w:lb?toKg(nw):nw,lb:lb?nw:toLb(nw),up,last:ds.map(setTxt).join("、"),date:prev.date};
+}
+
+let cfg=Object.assign({token:"",repo:"bnn00023/gym-log"},readJ(CK)||{});
+let shas={};
+const dirty=new Map(),dels=new Set();
+let sT=null,busy=false,again=false,lastOk=null,errMsg="",pendingRender=false;
+const pathOf=d=>d.type==="settings"?SP:"data/sessions/"+d.id+".json";
+function persist(){writeJ(DK,{sessions:S.sessions,settings:S.settings,shas,dirty:[...dirty.keys()],dels:[...dels],lastOk:lastOk&&lastOk.toISOString()})}
+function put(doc){
+  const p=pathOf(doc);
+  dels.delete(p);
+  dirty.set(p,(dirty.get(p)||0)+1);
+  persist();
+  queueSync(doc.type==="session"&&doc.done?500:15000);
+  showSync();
+}
+function del(id){
+  const p="data/sessions/"+id+".json";
+  dirty.delete(p);dels.add(p);persist();queueSync(500);showSync();
+}
+const b64e=s=>{const b=new TextEncoder().encode(s);let x="";for(let i=0;i<b.length;i+=32768)x+=String.fromCharCode.apply(null,b.subarray(i,i+32768));return btoa(x)};
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(String(s).replace(/\s/g,"")),c=>c.charCodeAt(0)));
+async function gh(method,path,body){
+  const h={Authorization:"Bearer "+cfg.token,Accept:"application/vnd.github+json"};
+  if(body)h["Content-Type"]="application/json";
+  const r=await fetch("https://api.github.com/repos/"+cfg.repo+"/contents/"+path,{method,headers:h,body:body?JSON.stringify(body):undefined,cache:"no-store"});
+  if(r.status===404&&method==="GET")return null;
+  if(!r.ok){const e=new Error("GitHub "+r.status);e.status=r.status;throw e}
+  return r.status===204?null:r.json();
+}
+const msgOf=d=>d.type==="settings"?"更新設定（第 1 週開始日 "+d.start+"）":(d.done?"完成 ":"記錄中 ")+d.date+" Day "+d.day;
+async function pull(){
+  let changed=false;
+  const list=await gh("GET","data/sessions");
+  const remote=new Map((Array.isArray(list)?list:[]).filter(f=>f.type==="file"&&f.name.endsWith(".json")).map(f=>[f.path,f.sha]));
+  for(const [p,sha] of remote){
+    if(dels.has(p)||shas[p]===sha)continue;
+    const f=await gh("GET",p);
+    if(!f)continue;
+    const doc=JSON.parse(b64d(f.content));
+    shas[p]=f.sha;
+    const i=S.sessions.findIndex(s=>s.id===doc.id);
+    if(i>=0&&dirty.has(p)&&String(S.sessions[i].savedAt)>=String(doc.savedAt))continue;
+    if(i>=0)S.sessions[i]=doc;else S.sessions.push(doc);
+    dirty.delete(p);changed=true;
+  }
+  for(const s of [...S.sessions]){
+    const p=pathOf(s);
+    if(remote.has(p))continue;
+    if(shas[p]&&!dirty.has(p)){S.sessions=S.sessions.filter(x=>x!==s);delete shas[p];changed=true}
+    else{delete shas[p];if(!dirty.has(p))dirty.set(p,1)}
+  }
+  const sf=await gh("GET",SP);
+  if(sf){
+    if(shas[SP]!==sf.sha){shas[SP]=sf.sha;if(!dirty.has(SP)){S.settings=JSON.parse(b64d(sf.content));changed=true}}
+  }else{delete shas[SP];if(S.settings&&!dirty.has(SP))dirty.set(SP,1)}
+  return changed;
+}
+async function push(){
+  for(const p of [...dels]){
+    let sha=shas[p];
+    if(!sha){const f=await gh("GET",p);sha=f&&f.sha}
+    if(sha)await gh("DELETE",p,{message:"刪除紀錄 "+p.split("/").pop(),sha});
+    dels.delete(p);delete shas[p];
+  }
+  for(const [p,ver] of [...dirty]){
+    const doc=p===SP?S.settings:S.sessions.find(s=>pathOf(s)===p);
+    if(!doc){dirty.delete(p);continue}
+    const body={message:msgOf(doc),content:b64e(JSON.stringify(doc,null,2)+"\n")};
+    if(shas[p])body.sha=shas[p];
+    let res;
+    try{res=await gh("PUT",p,body)}
+    catch(e){
+      if(e.status!==409&&e.status!==422)throw e;
+      const f=await gh("GET",p);
+      if(f)body.sha=f.sha;else delete body.sha;
+      res=await gh("PUT",p,body);
+    }
+    shas[p]=res.content.sha;
+    if(dirty.get(p)===ver)dirty.delete(p);
+  }
+}
+function queueSync(ms){
+  clearTimeout(sT);
+  if(!cfg.token)return;
+  sT=setTimeout(sync,ms);
+}
+function refreshDraft(){
+  S.draft=S.sessions.filter(s=>!s.done).sort((a,b)=>String(a.savedAt).localeCompare(String(b.savedAt))).pop()||null;
+  if(S.draft)S.day=S.draft.day;
+}
+function safeRender(){
+  const a=document.activeElement;
+  if(a&&a.tagName==="INPUT"&&$("app").contains(a)){pendingRender=true;return}
+  render();
+}
+async function sync(){
+  clearTimeout(sT);
+  if(!cfg.token){showSync();return}
+  if(busy){again=true;return}
+  busy=true;errMsg="";showSync("同步中…");
+  try{
+    const ch=await pull();
+    await push();
+    lastOk=new Date();
+    if(ch){refreshDraft();safeRender()}
+  }catch(e){
+    errMsg=e.status===401?"token 無效或已過期":e.status===403?"token 沒有寫入權限":e.status===404?"找不到 repo，或 token 沒有這個 repo 的權限":"連線失敗，1 分鐘後自動重試";
+    sT=setTimeout(sync,60000);
+  }
+  persist();
+  busy=false;showSync();
+  if(again){again=false;queueSync(800)}
+}
+function syncText(){
+  if(!cfg.token)return "未設定 GitHub 同步，紀錄只存在這支手機";
+  if(errMsg)return "同步失敗："+errMsg;
+  const n=dirty.size+dels.size;
+  if(n)return "有 "+n+" 筆變更等待同步到 GitHub";
+  if(lastOk)return "已同步到 GitHub "+pad(lastOk.getHours())+":"+pad(lastOk.getMinutes());
+  return "已設定 GitHub 同步";
+}
+function showSync(t){
+  const s=t||syncText();
+  $("hSync").textContent=s;
+  const g=$("ghState");if(g)g.textContent=s;
+}
+
+function ensureSettings(date){
+  if(!S.settings){S.settings={id:"settings",type:"settings",start:date};put(S.settings)}
+}
+function ensureDraft(){
+  if(S.draft)return S.draft;
+  const date=S.date||today();
+  ensureSettings(date);
+  const day=S.day||nextDay();
+  const w=weekNo(date),p=phaseOf(w);
+  const ex={};
+  DAYS[day].ex.forEach(([k,b])=>{ex[k]=Array.from({length:setsFor(b,p)},()=>({w:"",r:"",done:false}))});
+  S.draft={id:"s"+Date.now(),type:"session",date,day,ex,done:false,savedAt:new Date().toISOString()};
+  S.sessions.push(S.draft);
+  S.day=day;S.date=null;
+  return S.draft;
+}
+function reshape(d){
+  const p=phaseOf(weekNo(d.date));
+  DAYS[d.day].ex.forEach(([k,b])=>{
+    const a=d.ex[k]||[],n=setsFor(b,p);
+    while(a.length<n)a.push({w:"",r:"",done:false});
+    while(a.length>n&&!a[a.length-1].done&&num(a[a.length-1].w)==null&&num(a[a.length-1].r)==null)a.pop();
+    d.ex[k]=a;
+  });
+}
+function setDate(v){
+  if(!v)return;
+  if(S.draft){S.draft.date=v;reshape(S.draft);scheduleSave()}else S.date=v;
+  S.just=null;render();
+}
+function scheduleSave(){
+  clearTimeout(saveT);
+  saveT=setTimeout(()=>{if(S.draft){S.draft.savedAt=new Date().toISOString();put(S.draft)}},700);
+}
+
+function header(){
+  const d=workDate();
+  const w=S.settings?weekNo(d):1,p=phaseOf(w);
+  $("hWeek").textContent="第 "+w+" 週";
+  $("hPhase").textContent=PH[p].n;
+  const t=pd(today()),mon=new Date(t);mon.setDate(t.getDate()-((t.getDay()+6)%7));
+  const cnt=finished().filter(s=>pd(s.date)>=mon&&pd(s.date)<=t).length;
+  $("hDots").innerHTML=[0,1,2].map(i=>'<i class="'+(i<cnt?"on":"")+'"></i>').join("");
+  $("hCount").textContent="本週 "+cnt+" / 3 次";
+  showSync();
+}
+
+function vToday(){
+  const dr=S.draft;
+  const day=dr?dr.day:(S.day||nextDay());
+  const date=workDate();
+  const w=S.settings?weekNo(date):1,p=phaseOf(w);
+  let h="";
+  if(S.just){
+    const j=S.just;
+    h+='<div class="done"><h3>Day '+j.day+' 完成</h3><p>'+j.sets+' 組・總訓練量 <b class="n" style="font-size:22px">'+j.vol.toLocaleString()+'</b> kg</p><p class="mut">下次做 Day '+nextDay()+'，記得中間至少休息一天。</p></div>';
+  }
+  h+='<div class="chips">'+[1,2,3].map(n=>'<button class="chip" id="day-'+n+'" data-day="'+n+'" aria-pressed="'+(n===day)+'"'+(dr&&n!==day?" disabled":"")+'><b class="n">Day '+n+'</b><small>'+DAYS[n].f+(n===nextDay()&&!dr?"・建議":"")+'</small></button>').join("")+'</div>';
+  const td=today(),yd=yday();
+  h+='<div class="card datec"><label for="dDate"><b>訓練日期</b></label><div class="dr"><input type="date" id="dDate" value="'+esc(date)+'" max="'+td+'">'+
+    [["today",td,"今天"],["yest",yd,"昨天"]].map(([id,v,t])=>'<button class="btn g q" id="d-'+id+'" data-setdate="'+v+'" aria-pressed="'+(date===v)+'">'+t+'</button>').join("")+'</div>'+
+    '<p class="sm" style="margin-top:8px">'+(date===td?'記錄今天的訓練。隔天才記的話，先選日期再填。':'補記 <b>'+md(date)+'（週'+wd(date)+'）</b>的訓練。')+'</p></div>';
+  h+='<div class="bar">';
+  h+=dr?'<button class="lnk" id="dDiscard">'+(S.del==="draft"?"確定放棄這次紀錄？":"放棄這次")+'</button>':'<span class="mut sm">輸入第一組就會開始記錄</span>';
+  h+='</div>';
+  h+='<p class="sm"><b>'+PH[p].n+'</b>：'+PH[p].d+'</p>';
+  h+='<details class="card"><summary><h3>暖身 10 分鐘</h3><span class="mut sm">開始前先做</span></summary><ul class="warm" style="margin-top:10px">'+WARM.map((t,i)=>'<li><label><input type="checkbox" id="warm-'+i+'">'+t+'</label></li>').join("")+'</ul></details>';
+  DAYS[day].ex.forEach(([k,b,rest])=>{
+    const e=EX[k],n=setsFor(b,p);
+    const sets=dr?.ex?.[k]||Array.from({length:n},()=>({w:"",r:"",done:false}));
+    const sg=suggest(k,p);
+    const all=sets.length&&sets.every(s=>s.done);
+    h+='<section class="card ex'+(all?" alldone":"")+'" id="ex-'+k+'"><h3>'+e.n+'</h3>';
+    h+='<div class="tgt"><span>'+sets.length+' 組 × '+(e.min===e.max?e.max:e.min+'～'+e.max)+' 下'+(e.uni?"（每邊）":"")+'</span><span>休息 '+(rest>=120?rest/60+" 分鐘":rest+" 秒")+'</span>'+(e.per?'<span>重量填單支啞鈴</span>':e.assist?'<span>重量填輔助重量</span>':'')+'<button class="rs" id="rs-'+k+'" data-rs="'+rest+'" data-k="'+k+'">開始休息</button></div>';
+    if(sg){
+      const main=sg.u==="lb"?[sg.lb,"lb",sg.w,"kg"]:[sg.w,"kg",sg.lb,"lb"];
+      h+='<p class="sug'+(sg.up?" up":"")+'">建議 <b class="n" style="font-size:20px">'+fmtW(main[0])+'</b> '+main[1]+'（約 '+fmtW(main[2])+' '+main[3]+'）'+(sg.up?(e.assist?"（上次都達標，減少輔助）":"（上次都達標，加重）"):"")+'<br><span class="mut sm">上次 '+md(sg.date)+'：'+esc(sg.last)+'</span></p>';
+    }else{
+      h+='<p class="sug">第一次做：選一個做完還剩 3～4 下力氣的重量。</p>';
+    }
+    h+='<p class="tip">'+e.tip+'</p>';
+    sets.forEach((s,i)=>{
+      const isLb=s.u==="lb";
+      const kgV=num(s.w)==null?"":isLb?fmtW(num(s.w)):s.w;
+      const lbV=isLb?s.lb:(num(s.w)==null?"":toLb(num(s.w)));
+      h+='<div class="row'+(s.done?" dn":"")+'" id="row-'+k+'-'+i+'" data-u="'+(sg?sg.u:"kg")+'"><span class="k">第 '+(i+1)+' 組</span>';
+      h+='<label class="f"><input id="w-'+k+'-'+i+'" data-k="'+k+'" data-i="'+i+'" data-f="w" inputmode="decimal" type="number" step="0.5" min="0" value="'+esc(kgV)+'" placeholder="'+(sg?fmtW(sg.w):"")+'" aria-label="'+e.n+' 第 '+(i+1)+' 組重量（公斤）"><em>kg</em></label>';
+      h+='<label class="f"><input id="l-'+k+'-'+i+'" data-k="'+k+'" data-i="'+i+'" data-f="lb" inputmode="decimal" type="number" step="0.5" min="0" value="'+esc(lbV)+'" placeholder="'+(sg?fmtW(sg.lb):"")+'" aria-label="'+e.n+' 第 '+(i+1)+' 組重量（磅）"><em>lb</em></label>';
+      h+='<label class="f"><input id="r-'+k+'-'+i+'" data-k="'+k+'" data-i="'+i+'" data-f="r" inputmode="numeric" type="number" step="1" min="0" value="'+esc(s.r)+'" placeholder="'+e.max+'" aria-label="'+e.n+' 第 '+(i+1)+' 組次數"><em>下</em></label>';
+      h+='<button class="ck" id="ck-'+k+'-'+i+'" data-ck="'+k+'" data-i="'+i+'" data-rest="'+rest+'" aria-label="完成第 '+(i+1)+' 組" aria-pressed="'+!!s.done+'">✓</button></div>';
+    });
+    h+='</section>';
+  });
+  h+=dr?'<button class="btn w" id="dFinish">完成訓練</button>':'';
+  if(!cfg.token)h+='<p class="note">還沒設定 GitHub 同步，紀錄只存在這支手機。到「課表」頁最下面設定。</p>';
+  return h;
+}
+
+function vPlan(){
+  const cur=S.settings?weekNo(workDate()):1;
+  const off=Math.max(0,Math.floor((cur-1)/14)*14);
+  let h='<h2>週期</h2><div class="weeks">'+Array.from({length:14},(_,i)=>{const w=off+i+1,p=phaseOf(w);return '<div class="'+p+(w===cur?" cur":"")+'" title="第 '+w+' 週 '+PH[p].n+'">'+w+'</div>'}).join("")+'</div>';
+  h+='<div class="legend">'+["a","m","d"].map(k=>'<span><i style="background:var(--'+(k==="a"?"yel":k==="m"?"red":"blue")+')"></i>'+PH[k].n+'</span>').join("")+'</div>';
+  h+='<ol class="steps" style="margin-top:12px">'+["a","m","d"].map(k=>'<li><b>'+PH[k].n+(k==="a"?"（第 1～2 週）":k==="d"?"（每 7 週一次）":"")+'</b>'+PH[k].d+'</li>').join("")+'</ol>';
+  h+='<h2>加重量的規則</h2><ol class="steps"><li><b>先加次數</b>用同一個重量，慢慢做到每一組都達到次數上限（例如 3 組都 12 下）。</li><li><b>再加重量</b>下一次加一小格，次數會掉回下限附近。「今天訓練」會自動算好建議重量。</li><li><b>kg 或 lb 都可以</b>每一組填其中一格，另一格會自動換算（1 kg ≈ 2.2 lb）。上次用 lb 記錄的動作，建議重量也用 lb，每次加 5 lb（側平舉、彎舉加 2.5 lb）。</li><li><b>8～12 週後</b>再測一次 InBody，看上肢與軀幹肌肉量。</li></ol>';
+  [1,2,3].forEach(d=>{
+    h+='<h2>Day '+d+'：'+DAYS[d].f+'</h2><div class="card" style="padding:6px 12px"><table class="tbl"><thead><tr><th>動作</th><th>組 × 次</th><th>休息</th></tr></thead><tbody>'+DAYS[d].ex.map(([k,b,r])=>{const e=EX[k];return '<tr><td>'+e.n+'</td><td>'+b+' × '+(e.min===e.max?e.max:e.min+'～'+e.max)+(e.uni?"／邊":"")+'</td><td>'+(r>=120?r/60+" 分":r+" 秒")+'</td></tr>'}).join("")+'</tbody></table></div>';
+  });
+  h+='<h2>吃和睡</h2><ol class="steps"><li><b>蛋白質</b>每公斤體重 1.6～2 克，每餐一份手掌大小的肉、魚、蛋或豆腐。</li><li><b>熱量</b>不刻意壓低，吃到剛好飽。</li><li><b>睡眠</b>7～8 小時。</li></ol>';
+  h+='<h2>設定</h2><div class="card"><label for="sStart" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">第 1 週開始日 <input type="date" id="sStart" value="'+esc(S.settings?.start||"")+'"></label><p class="mut sm">週數和階段由這個日期推算。還沒開始記錄的話，第一次訓練那天會自動設成開始日。</p></div>';
+  h+='<h2>同步到 GitHub</h2><div class="card gh"><p><b>狀態：</b><span id="ghState"></span></p>';
+  h+='<label for="ghRepo">紀錄 repo<input type="text" id="ghRepo" value="'+esc(cfg.repo)+'" autocomplete="off" autocapitalize="off" spellcheck="false"></label>';
+  h+='<label for="ghToken">GitHub token<input type="password" id="ghToken" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+(cfg.token?"已設定（留空表示不變）":"github_pat_ 開頭")+'"></label>';
+  h+='<div class="acts"><button class="btn" id="ghSave">儲存並同步</button><button class="btn g" id="ghSync">立即同步</button>'+(cfg.token?'<button class="lnk" id="ghClear">清除 token</button>':'')+'</div>';
+  h+='<details style="margin-top:12px"><summary>怎麼建立 token</summary><ol class="sm"><li>用 bnn00023 登入 GitHub，打開 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li><li>Repository access 選 <b>Only select repositories</b> → 只勾 <b>gym-log</b></li><li>Permissions → Repository permissions → <b>Contents</b> 設 <b>Read and write</b>，其他都不用開</li><li>到期日選一年內，按 Generate token，複製後貼到上面</li></ol><p class="mut sm">token 只存在這支手機的瀏覽器裡，只能讀寫 gym-log 這一個 repo 的檔案。手機遺失時到同一頁把它刪掉。</p></details></div>';
+  return h;
+}
+
+function vol(s){let v=0,n=0;Object.entries(s.ex||{}).forEach(([k,a])=>doneSets(a).forEach(x=>{n++;v+=num(x.w)*num(x.r)*(EX[k]?.assist?0:1)}));return{v:Math.round(v),n}}
+function vLog(){
+  const f=finished();
+  if(!f.length)return '<div class="empty"><h2>還沒有紀錄</h2><p class="mut">在「今天訓練」完成第一次課表後，這裡會出現每次的紀錄和每個動作的進步曲線。</p><button class="btn" data-go="today" id="goToday">開始第一次訓練</button></div>';
+  const t=pd(today()),m0=new Date(t.getFullYear(),t.getMonth(),1);
+  const month=f.filter(s=>pd(s.date)>=m0).length;
+  const total=f.reduce((a,s)=>a+vol(s).n,0);
+  let h='<div class="big"><div><b class="n">'+f.length+'</b><span>總訓練次數</span></div><div><b class="n">'+month+'</b><span>這個月</span></div><div><b class="n">'+total+'</b><span>總組數</span></div></div>';
+  const keys=Object.keys(EX);
+  h+='<h2>動作進步</h2><select id="hEx" aria-label="選擇動作">'+keys.map(k=>'<option value="'+k+'"'+(k===S.histEx?" selected":"")+'>'+EX[k].n+'</option>').join("")+'</select>';
+  const e=EX[S.histEx];
+  const pts=f.filter(s=>doneSets(s.ex?.[S.histEx]).length).slice(-12).map(s=>{const ds=doneSets(s.ex[S.histEx]);const ws=ds.map(x=>num(x.w));const w=e.assist?Math.min(...ws):Math.max(...ws);const best=ds.filter(x=>num(x.w)===w).reduce((a,x)=>Math.max(a,num(x.r)),0);return{date:s.date,w,r:best}});
+  if(!pts.length)h+='<p class="mut">這個動作還沒有紀錄。</p>';
+  else{
+    const mx=Math.max(...pts.map(p=>p.w),1);
+    const bestW=e.assist?Math.min(...pts.map(p=>p.w)):mx;
+    h+='<div class="prog">'+pts.map(p=>'<div class="pr"><span class="mut">'+md(p.date)+'</span><span class="t"><i class="'+(p.w===bestW?"best":"")+'" style="width:'+Math.max(4,p.w/mx*100)+'%"></i></span><span class="v">'+fmtW(Math.round(p.w*10)/10)+' kg × '+p.r+'</span></div>').join("")+'</div>';
+    h+='<p class="mut sm">每次的最高重量（輔助引體向上取最低輔助）× 該重量做到的最多次數。'+(e.assist?"":"紅色是目前最好的重量。")+'</p>';
+  }
+  h+='<h2>每次紀錄</h2>';
+  h+=f.slice().reverse().map(s=>{
+    const vv=vol(s);
+    return '<details class="card"><summary><h3>'+md(s.date)+'（'+wd(s.date)+'）Day '+s.day+'</h3><span class="mut sm">第 '+weekNo(s.date)+' 週・'+vv.n+' 組・'+vv.v.toLocaleString()+' kg</span></summary><ul class="lines">'+
+    Object.entries(s.ex||{}).map(([k,a])=>{const ds=doneSets(a);return ds.length?'<li><span>'+(EX[k]?.n||esc(k))+'</span><span class="n" style="font-weight:600;font-size:18px">'+ds.map(x=>esc(setTxt(x))).join("　")+'</span></li>':""}).join("")+
+    '</ul><div class="bar"><label for="sd-'+esc(s.id)+'" class="sm">日期 <input type="date" id="sd-'+esc(s.id)+'" data-sdate="'+esc(s.id)+'" value="'+esc(s.date)+'" max="'+today()+'"></label><button class="lnk" data-del="'+esc(s.id)+'" id="del-'+esc(s.id)+'">'+(S.del===s.id?"確定刪除這次紀錄？":"刪除")+'</button></div></details>';
+  }).join("");
+  return h;
+}
+
+function render(){
+  pendingRender=false;
+  header();
+  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===S.view));
+  const open=[...document.querySelectorAll("details[open] h3,details[open] summary")].map(x=>x.textContent);
+  $("app").innerHTML=S.view==="plan"?vPlan():S.view==="log"?vLog():vToday();
+  document.querySelectorAll("details").forEach(x=>{const s=x.querySelector("h3")||x.querySelector("summary");if(s&&open.includes(s.textContent))x.open=true});
+  showSync();
+}
+
+let rEnd=0,rInt=null,rHide=null;
+function startRest(sec,label){
+  clearInterval(rInt);clearTimeout(rHide);
+  rEnd=Date.now()+sec*1000;
+  $("restL").textContent="休息中・"+label;
+  $("rest").className="on";
+  tick();rInt=setInterval(tick,250);
+}
+function tick(){
+  const left=Math.max(0,Math.ceil((rEnd-Date.now())/1000));
+  $("restT").textContent=Math.floor(left/60)+":"+pad(left%60);
+  if(left<=0){clearInterval(rInt);$("rest").className="on end";$("restL").textContent="休息結束，開始下一組";rHide=setTimeout(stopRest,8000)}
+}
+function stopRest(){clearInterval(rInt);clearTimeout(rHide);$("rest").className=""}
+
+let undoFn=null,tT=null;
+function toast(msg,undo){
+  $("toastT").textContent=msg;$("toastU").style.display=undo?"":"none";undoFn=undo||null;
+  $("toast").className="on";clearTimeout(tT);tT=setTimeout(()=>{$("toast").className="";undoFn=null},6000);
+}
+
+document.querySelector("nav").addEventListener("click",ev=>{
+  const b=ev.target.closest("button[data-v]");if(!b)return;
+  S.view=b.dataset.v;S.del=null;if(S.view!=="today")S.just=null;render();window.scrollTo(0,0);
+});
+$("restAdd").addEventListener("click",()=>{rEnd=Math.max(rEnd,Date.now())+15000;$("rest").className="on";clearTimeout(rHide);clearInterval(rInt);rInt=setInterval(tick,250);tick()});
+$("restSkip").addEventListener("click",stopRest);
+$("toastU").addEventListener("click",()=>{if(undoFn)undoFn();$("toast").className=""});
+
+const app=$("app");
+app.addEventListener("focusout",()=>{if(pendingRender)setTimeout(()=>{const a=document.activeElement;if(pendingRender&&!(a&&a.tagName==="INPUT"&&app.contains(a)))render()},0)});
+app.addEventListener("input",ev=>{
+  const t=ev.target;
+  if(t.dataset.f){
+    const d=ensureDraft();
+    const k=t.dataset.k,i=+t.dataset.i;
+    const s=d.ex[k]?.[i];if(!s)return;
+    const f=t.dataset.f,v=num(t.value);
+    if(f==="w"){s.w=t.value;s.u="kg";s.lb="";$("l-"+k+"-"+i).value=v==null?"":toLb(v)}
+    else if(f==="lb"){s.lb=t.value;s.u="lb";s.w=v==null?"":String(toKg(v));$("w-"+k+"-"+i).value=v==null?"":fmtW(toKg(v))}
+    else s.r=t.value;
+    S.just=null;
+    document.querySelectorAll(".chip").forEach(c=>{c.disabled=+c.dataset.day!==d.day});
+    if(!$("dFinish")){const b=document.createElement("button");b.className="btn w";b.id="dFinish";b.textContent="完成訓練";app.querySelector(".note")?app.insertBefore(b,app.querySelector(".note")):app.appendChild(b)}
+    scheduleSave();
+  }
+});
+app.addEventListener("change",ev=>{
+  const t=ev.target;
+  if(t.id==="dDate"&&t.value){setDate(t.value)}
+  else if(t.dataset.sdate&&t.value){
+    const x=S.sessions.find(v=>v.id===t.dataset.sdate);if(!x)return;
+    const old=x.date;x.date=t.value;x.savedAt=new Date().toISOString();put(x);render();
+    toast("已改成 "+md(t.value),()=>{x.date=old;x.savedAt=new Date().toISOString();put(x);render()});
+  }else if(t.id==="sStart"&&t.value){
+    S.settings={id:"settings",type:"settings",start:t.value};put(S.settings);render();toast("已更新開始日");
+  }else if(t.id==="hEx"){S.histEx=t.value;render()}
+});
+app.addEventListener("click",ev=>{
+  const t=ev.target.closest("button");if(!t)return;
+  if(t.dataset.setdate){setDate(t.dataset.setdate);return}
+  if(t.dataset.rs){startRest(+t.dataset.rs,EX[t.dataset.k].n);return}
+  if(t.dataset.day&&!S.draft){S.day=+t.dataset.day;S.just=null;render();return}
+  if(t.dataset.ck){
+    const k=t.dataset.ck,i=+t.dataset.i;
+    const wi=$("w-"+k+"-"+i),li=$("l-"+k+"-"+i),ri=$("r-"+k+"-"+i);
+    const d=ensureDraft(),s=d.ex[k][i];
+    if(!s.done){
+      if(wi.value===""&&li.value===""&&wi.placeholder!==""){
+        if($("row-"+k+"-"+i).dataset.u==="lb"){li.value=li.placeholder;s.lb=li.value;s.u="lb";s.w=String(toKg(num(li.value)));wi.value=fmtW(toKg(num(li.value)))}
+        else{wi.value=wi.placeholder;s.w=wi.value;s.u="kg";s.lb="";li.value=toLb(num(wi.value))}
+      }
+      if(ri.value===""){ri.focus();toast("先填這組做了幾下");return}
+      if(num(s.w)==null){wi.focus();toast("先填這組的重量（kg 或 lb 擇一）");return}
+      s.r=ri.value;s.done=true;
+      startRest(+t.dataset.rest,EX[k].n+" 第 "+(i+1)+" 組完成");
+    }else s.done=false;
+    $("row-"+k+"-"+i).classList.toggle("dn",s.done);
+    t.setAttribute("aria-pressed",s.done);
+    $("ex-"+k).classList.toggle("alldone",d.ex[k].every(x=>x.done));
+    S.just=null;
+    if(!$("dFinish"))render();
+    clearTimeout(saveT);d.savedAt=new Date().toISOString();put(d);
+    return;
+  }
+  if(t.id==="dFinish"){
+    const d=S.draft;if(!d)return;
+    const v=vol(d);
+    if(!v.n){toast("還沒有完成任何一組");return}
+    clearTimeout(saveT);
+    d.done=true;d.savedAt=new Date().toISOString();put(d);
+    S.just={day:d.day,sets:v.n,vol:v.v};S.draft=null;S.day=null;S.date=null;stopRest();render();window.scrollTo(0,0);return;
+  }
+  if(t.id==="dDiscard"){
+    if(S.del!=="draft"){S.del="draft";render();return}
+    const d=S.draft;S.del=null;clearTimeout(saveT);
+    S.sessions=S.sessions.filter(s=>s!==d);S.draft=null;S.day=null;S.date=null;del(d.id);stopRest();render();
+    toast("已放棄這次紀錄",()=>{S.sessions.push(d);S.draft=d;S.day=d.day;put(d);render()});return;
+  }
+  if(t.dataset.del){
+    const id=t.dataset.del;
+    if(S.del!==id){S.del=id;render();return}
+    const s=S.sessions.find(x=>x.id===id);S.del=null;
+    S.sessions=S.sessions.filter(x=>x.id!==id);del(id);render();
+    toast("已刪除 "+md(s.date)+" 的紀錄",()=>{S.sessions.push(s);s.savedAt=new Date().toISOString();put(s);render()});return;
+  }
+  if(t.id==="ghSave"){
+    const repo=$("ghRepo").value.trim(),tok=$("ghToken").value.trim();
+    if(!/^[\w.-]+\/[\w.-]+$/.test(repo)){toast("repo 格式是「帳號/名稱」");return}
+    if(repo!==cfg.repo)shas={};
+    cfg={repo,token:tok||cfg.token};
+    writeJ(CK,cfg);
+    if(!cfg.token){toast("請貼上 token");return}
+    render();sync();return;
+  }
+  if(t.id==="ghSync"){sync();return}
+  if(t.id==="ghClear"){cfg.token="";writeJ(CK,cfg);clearTimeout(sT);render();toast("已清除 token");return}
+  if(t.dataset.go){S.view=t.dataset.go;render()}
+});
+
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="hidden"){if(S.draft&&saveT){clearTimeout(saveT);saveT=null;S.draft.savedAt=new Date().toISOString();put(S.draft)}if(dirty.size||dels.size)sync()}
+  else queueSync(300);
+});
+window.addEventListener("online",()=>queueSync(300));
+
+const saved=readJ(DK)||{};
+S.sessions=Array.isArray(saved.sessions)?saved.sessions:[];
+S.settings=saved.settings||null;
+shas=saved.shas||{};
+(saved.dirty||[]).forEach(p=>dirty.set(p,1));
+(saved.dels||[]).forEach(p=>dels.add(p));
+if(saved.lastOk)lastOk=new Date(saved.lastOk);
+refreshDraft();
+render();
+if(cfg.token)sync();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
